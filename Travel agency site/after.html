@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wanderlust Travel — Handpicked destinations, best price guarantee, 24/7 support. Start your adventure today.">
+  <title>Wanderlust — Discover Beautiful Destinations</title>
+  <link rel="stylesheet" href="after.css">
+  <!-- ✅ Single font request, only weights used, display=swap prevents FOIT -->
+   <link rel="stylesheet" href="after.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- ✅ Semantic <header> + <nav> with proper ARIA -->
+<header class="site-header" role="banner">
+  <div class="nav-inner">
+    <a href="/" class="site-logo" aria-label="Wanderlust Home">Wanderlust<em>.</em></a>
+    <nav aria-label="Primary navigation">
+      <ul class="site-nav">
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#why-us">Why us</a></li>
+        <li><a href="#newsletter">Deals</a></li>
+        <li><a href="#newsletter" class="nav-cta">Get 30% off →</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle-btn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- Semantic <main>, proper heading hierarchy -->
+<main>
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg" role="presentation"></div>
+    <div class="hero-body">
+      <h1>Discover the World's Most <em>Beautiful</em> Destinations</h1>
+      <p>Unforgettable journeys crafted just for you. Start your adventure today.</p>
+      <a href="#destinations" class="btn-primary">Explore Destinations ↓</a>
+      <div class="trust-row">
+        <div class="trust-item"><span class="trust-icon">⭐</span>4.9/5 from 12,000+ travellers</div>
+        <div class="trust-item"><span class="trust-icon">🔒</span>Secure booking</div>
+        <div class="trust-item"><span class="trust-icon">✈️</span>200+ destinations</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESTINATIONS -->
+  <section id="destinations" class="section" aria-labelledby="dest-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">Popular right now</span>
+        <h2 id="dest-heading">Where do you want to go?</h2>
+        <p>Handpicked destinations loved by thousands of travellers worldwide</p>
+      </div>
+      <!-- ✅ Proper <img> tags with alt, loading=lazy, srcset for responsive -->
+      <div class="dest-grid">
+        <article class="dest-card reveal reveal-delay-1">
+          <div class="dest-img-wrap">
+            <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=75&fm=webp"
+                 srcset="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=400&q=75 400w,
+                         https://images.unsplash.com/photo-1499856871958-5b9627545d1a?w=600&q=75 600w"
+                 sizes="(max-width:680px) 100vw, (max-width:1024px) 50vw, 33vw"
+                 alt="Eiffel Tower at sunset, Paris France"
+                 loading="lazy" width="600" height="400">
+            <span class="dest-badge">Europe</span>
+          </div>
+          <div class="dest-body">
+            <h3>Paris, France</h3>
+            <p>The city of love, lights and the iconic Eiffel Tower awaits your visit.</p>
+            <div class="dest-footer">
+              <div class="dest-price">$1,299 <span>/ person</span></div>
+              <a href="#" class="dest-btn">View Package</a>
+            </div>
+          </div>
+        </article>
+        <article class="dest-card reveal reveal-delay-2">
+          <div class="dest-img-wrap">
+            <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=600&q=75&fm=webp"
+                 srcset="https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=400&q=75 400w,
+                         https://images.unsplash.com/photo-1542051841857-5f90071e7989?w=600&q=75 600w"
+                 sizes="(max-width:680px) 100vw, (max-width:1024px) 50vw, 33vw"
+                 alt="Tokyo Shibuya crossing at night, Japan"
+                 loading="lazy" width="600" height="400">
+            <span class="dest-badge">Asia</span>
+          </div>
+          <div class="dest-body">
+            <h3>Tokyo, Japan</h3>
+            <p>A fascinating blend of ancient tradition and cutting-edge modernity.</p>
+            <div class="dest-footer">
+              <div class="dest-price">$1,799 <span>/ person</span></div>
+              <a href="#" class="dest-btn">View Package</a>
+            </div>
+          </div>
+        </article>
+        <article class="dest-card reveal reveal-delay-3">
+          <div class="dest-img-wrap">
+            <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=75&fm=webp"
+                 srcset="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=400&q=75 400w,
+                         https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=75 600w"
+                 sizes="(max-width:680px) 100vw, (max-width:1024px) 50vw, 33vw"
+                 alt="Rice terraces and palm trees in Bali, Indonesia"
+                 loading="lazy" width="600" height="400">
+            <span class="dest-badge">Asia</span>
+          </div>
+          <div class="dest-body">
+            <h3>Bali, Indonesia</h3>
+            <p>Tropical paradise with stunning temples, rice terraces and beaches.</p>
+            <div class="dest-footer">
+              <div class="dest-price">$999 <span>/ person</span></div>
+              <a href="#" class="dest-btn">View Package</a>
+            </div>
+          </div>
+        </article>
+        <article class="dest-card reveal reveal-delay-1">
+          <div class="dest-img-wrap">
+            <img src="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=600&q=75&fm=webp"
+                 srcset="https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=400&q=75 400w,
+                         https://images.unsplash.com/photo-1580060839134-75a5edca2e99?w=600&q=75 600w"
+                 sizes="(max-width:680px) 100vw, (max-width:1024px) 50vw, 33vw"
+                 alt="White-washed buildings overlooking the sea in Santorini, Greece"
+                 loading="lazy" width="600" height="400">
+            <span class="dest-badge">Europe</span>
+          </div>
+          <div class="dest-body">
+            <h3>Santorini, Greece</h3>
+            <p>White-washed buildings and breathtaking sunsets over the Aegean Sea.</p>
+            <div class="dest-footer">
+              <div class="dest-price">$1,499 <span>/ person</span></div>
+              <a href="#" class="dest-btn">View Package</a>
+            </div>
+          </div>
+        </article>
+        <article class="dest-card reveal reveal-delay-2">
+          <div class="dest-img-wrap">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=75&fm=webp"
+                 srcset="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&q=75 400w,
+                         https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=75 600w"
+                 sizes="(max-width:680px) 100vw, (max-width:1024px) 50vw, 33vw"
+                 alt="Snow-capped Swiss Alps mountain peaks at sunrise"
+                 loading="lazy" width="600" height="400">
+            <span class="dest-badge">Europe</span>
+          </div>
+          <div class="dest-body">
+            <h3>Swiss Alps</h3>
+            <p>Majestic mountain peaks, pristine lakes and charming Alpine villages.</p>
+            <div class="dest-footer">
+              <div class="dest-price">$2,199 <span>/ person</span></div>
+              <a href="#" class="dest-btn">View Package</a>
+            </div>
+          </div>
+        </article>
+        <article class="dest-card reveal reveal-delay-3">
+          <div class="dest-img-wrap">
+            <img src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=75&fm=webp"
+                 srcset="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=400&q=75 400w,
+                         https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=600&q=75 600w"
+                 sizes="(max-width:680px) 100vw, (max-width:1024px) 50vw, 33vw"
+                 alt="New York City skyline with Manhattan skyscrapers at dusk"
+                 loading="lazy" width="600" height="400">
+            <span class="dest-badge">Americas</span>
+          </div>
+          <div class="dest-body">
+            <h3>New York, USA</h3>
+            <p>The city that never sleeps — iconic skyline, Broadway and Central Park.</p>
+            <div class="dest-footer">
+              <div class="dest-price">$899 <span>/ person</span></div>
+              <a href="#" class="dest-btn">View Package</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES — inline SVG replaces 200kb FontAwesome -->
+  <section id="why-us" class="section feats-section" aria-labelledby="feats-heading">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="sec-label">Why Wanderlust</span>
+        <h2 id="feats-heading">Travel with total confidence</h2>
+        <p>We make planning effortless, affordable and completely worry-free</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card reveal reveal-delay-1">
+          <!-- ✅ Inline SVG — zero HTTP requests, perfectly sized, accessible -->
+          <div class="feat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+          </div>
+          <h3>200+ Destinations</h3>
+          <p>Explore our curated collection across all 7 continents.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-2">
+          <div class="feat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Safe &amp; Secure</h3>
+          <p>Your safety is our top priority with 24/7 worldwide traveller support.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-3">
+          <div class="feat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/><circle cx="7" cy="7" r="1" fill="currentColor"/></svg>
+          </div>
+          <h3>Best Price Guarantee</h3>
+          <p>We match any lower price you find — no questions asked, ever.</p>
+        </div>
+        <div class="feat-card reveal reveal-delay-4">
+          <div class="feat-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92v2z"/></svg>
+          </div>
+          <h3>24/7 Support</h3>
+          <p>Expert travel consultants available around the clock for you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section id="newsletter" class="section nl-section" aria-labelledby="nl-heading">
+    <div class="wrap">
+      <div class="nl-inner reveal">
+        <span class="sec-label" style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)">Limited time offer</span>
+        <h2 id="nl-heading">Get Travel Deals in Your Inbox</h2>
+        <p>Subscribe and save up to 30% on your next trip. Join 50,000+ subscribers.</p>
+        <!-- ✅ Proper form with label, button type, action -->
+        <form class="nl-form" action="#" method="post" onsubmit="handleNewsletterSubmit(event)">
+          <label for="nl-email" class="sr-only">Email address</label>
+          <input type="email" id="nl-email" name="email" placeholder="Your email address" required autocomplete="email">
+          <button type="submit">Get my 30% off →</button>
+        </form>
+        <p class="nl-note">No spam, ever. Unsubscribe any time.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ✅ Semantic <footer> with proper landmark role -->
+<footer class="site-footer" role="contentinfo">
+  <div class="footer-grid">
+    <div class="f-brand">
+      <a href="/" class="site-logo" aria-label="Wanderlust Home">Wanderlust<em>.</em></a>
+      <p>Creating unforgettable travel experiences since 2010. Your journey is our passion.</p>
+    </div>
+    <div class="f-col">
+      <h4>Destinations</h4>
+      <a href="#">Europe</a><a href="#">Asia</a><a href="#">Americas</a><a href="#">Africa</a><a href="#">Oceania</a>
+    </div>
+    <div class="f-col">
+      <h4>Company</h4>
+      <a href="#">About Us</a><a href="#">Blog</a><a href="#">Careers</a><a href="#">Press</a>
+    </div>
+    <div class="f-col">
+      <h4>Contact</h4>
+      <a href="mailto:hello@wanderlust.com">hello@wanderlust.com</a>
+      <a href="tel:+18005550123">+1 (800) 555-0123</a>
+      <a href="#">Live Chat</a>
+    </div>
+  </div>
+  <div class="footer-btm">
+    <p>© 2024 Wanderlust Travel. All rights reserved.</p>
+    <div class="f-socials">
+      <a class="f-soc" href="#" aria-label="Instagram">◎</a>
+      <a class="f-soc" href="#" aria-label="Twitter">𝕏</a>
+      <a class="f-soc" href="#" aria-label="Facebook">f</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ✅ No jQuery, no Bootstrap JS — pure vanilla, ~800 bytes total -->
+<script src="after.js">
+</script>
+</body>
+</html>

@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <meta name="description" content="Pulse — the personal finance app that shows you exactly where your money goes. Track spending, set goals, and grow your wealth effortlessly."/>
+  <title>Pulse — Money That Moves With You</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+<!-- ═══════════ NAV ═══════════ -->
+<nav id="nav">
+  <div class="nav-logo">Pulse<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="#vid">Demo</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-cta">
+    <button class="btn btn-ghost">Log in</button>
+    <button class="btn btn-lime" onclick="scrollTo('lead')">Get early access</button>
+  </div>
+  <button class="nav-hb" id="hb" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-drawer" id="drawer">
+  <a href="#features" class="dl">Features</a>
+  <a href="#how" class="dl">How it works</a>
+  <a href="#vid" class="dl">Demo</a>
+  <a href="#pricing" class="dl">Pricing</a>
+  <a href="#lead" class="dl">Get access</a>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<div id="hero-wrap">
+  <canvas id="hero-canvas"></canvas>
+  <div class="gblob gblob-1"></div>
+  <div class="gblob gblob-2"></div>
+
+  <div id="hero">
+    <!-- Left copy -->
+    <div class="hero-copy">
+      <div class="hero-badge">
+        <div class="badge-dot"></div>
+        Now in beta · 12,000+ users
+      </div>
+      <h1 class="hero-title">
+        <span class="block">Your money,</span>
+        <span class="block ital">finally</span>
+        <span class="block">in control.</span>
+      </h1>
+      <p class="hero-sub">Pulse connects every account, categorizes every dollar, and shows you exactly where your money goes — so you can keep more of it.</p>
+      <div class="hero-ctas">
+        <button class="btn btn-lime btn-lime-lg" onclick="scrollTo('lead')">Start for free →</button>
+        <a href="#vid" class="btn btn-ghost btn-lime-lg">▶ Watch demo</a>
+      </div>
+      <div class="store-row">
+        <div class="store-btn">
+          <span class="si">🍎</span>
+          <div><div class="sl">Download on</div><div class="sn">App Store</div></div>
+        </div>
+        <div class="store-btn">
+          <span class="si">▶️</span>
+          <div><div class="sl">Get it on</div><div class="sn">Google Play</div></div>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div><div class="hstat-n">12<em>K+</em></div><div class="hstat-l">Beta users</div></div>
+        <div><div class="hstat-n">$2<em>M+</em></div><div class="hstat-l">Money tracked</div></div>
+        <div><div class="hstat-n">4.9<em>★</em></div><div class="hstat-l">App rating</div></div>
+      </div>
+    </div>
+
+    <!-- Right: phone -->
+    <div class="phone-scene">
+      <!-- Float cards -->
+      <div class="fc fc1">
+        <div class="fc-lbl">Savings this month</div>
+        <div class="fc-row"><span class="fc-val g">+$847</span><span class="fc-pill">↑ 14%</span></div>
+      </div>
+      <div class="fc fc2">
+        <div class="fc-lbl">Coffee spend</div>
+        <div class="fc-val r">$124</div>
+        <div class="fc-sub">Over budget · avg $95</div>
+      </div>
+      <div class="fc fc3">
+        <div class="fc-lbl">Vacation Fund</div>
+        <div style="margin:6px 0;height:5px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;width:120px"><div style="width:68%;height:100%;background:var(--lime);border-radius:99px"></div></div>
+        <div class="fc-sub">68% · $2,040 / $3,000</div>
+      </div>
+      <div class="fc fc4">
+        <div class="fc-lbl">Net worth</div>
+        <div class="fc-val g" style="font-size:1.25rem">$24,519</div>
+        <div class="fc-pill">All time high 🎉</div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="phone-notch"><div class="n-pill"></div><div class="n-cam"></div></div>
+          <div class="phone-screen">
+            <div class="pui-top">
+              <div><div class="pui-greet">Good morning,</div><div class="pui-name">Alex 👋</div></div>
+              <div class="pui-av">A</div>
+            </div>
+            <div class="pui-bal">
+              <div class="pui-bal-l">Total Balance</div>
+              <div class="pui-bal-n">$24,519</div>
+              <div class="pui-bal-s">↑ $847 this month</div>
+            </div>
+            <div class="pui-sec">Recent</div>
+            <div class="pui-txs">
+              <div class="pui-tx"><div class="pui-tx-ic" style="background:#14142a">☕</div><div class="pui-tx-nm">Blue Bottle Coffee</div><div class="pui-tx-a r">-$6.50</div></div>
+              <div class="pui-tx"><div class="pui-tx-ic" style="background:#0d1f14">💵</div><div class="pui-tx-nm">Payroll · Stripe Inc.</div><div class="pui-tx-a g">+$4,200</div></div>
+              <div class="pui-tx"><div class="pui-tx-ic" style="background:#1a1012">🎵</div><div class="pui-tx-nm">Spotify Premium</div><div class="pui-tx-a r">-$9.99</div></div>
+              <div class="pui-tx"><div class="pui-tx-ic" style="background:#181410">🛒</div><div class="pui-tx-nm">Whole Foods</div><div class="pui-tx-a r">-$83.40</div></div>
+            </div>
+            <div class="pui-sec" style="margin-top:11px">Spending</div>
+            <div class="pui-minichart">
+              <div class="pui-mbar d" style="height:35%"></div>
+              <div class="pui-mbar d" style="height:55%"></div>
+              <div class="pui-mbar d" style="height:42%"></div>
+              <div class="pui-mbar a" style="height:70%"></div>
+              <div class="pui-mbar d" style="height:48%"></div>
+              <div class="pui-mbar d" style="height:60%"></div>
+              <div class="pui-mbar a" style="height:88%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ TICKER ═══════════ -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item">Bank-level security<span class="ticker-dot"></span></span>
+    <span class="ticker-item">256-bit encryption<span class="ticker-dot"></span></span>
+    <span class="ticker-item">10,000+ bank connections<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Real-time sync<span class="ticker-dot"></span></span>
+    <span class="ticker-item">FDIC insured<span class="ticker-dot"></span></span>
+    <span class="ticker-item">SOC 2 certified<span class="ticker-dot"></span></span>
+    <span class="ticker-item">iOS & Android<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Zero data selling<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Bank-level security<span class="ticker-dot"></span></span>
+    <span class="ticker-item">256-bit encryption<span class="ticker-dot"></span></span>
+    <span class="ticker-item">10,000+ bank connections<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Real-time sync<span class="ticker-dot"></span></span>
+    <span class="ticker-item">FDIC insured<span class="ticker-dot"></span></span>
+    <span class="ticker-item">SOC 2 certified<span class="ticker-dot"></span></span>
+    <span class="ticker-item">iOS & Android<span class="ticker-dot"></span></span>
+    <span class="ticker-item">Zero data selling<span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- ═══════════ FEATURES ═══════════ -->
+<section id="features" class="section">
+  <div class="wrap">
+    <div class="feat-head">
+      <div class="rvl">
+        <div class="eyebrow">Features</div>
+        <h2>Built for people who<br>take money seriously</h2>
+      </div>
+      <p class="section-sub rvr">Everything you need to understand, manage, and grow your money — in one beautiful app.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card rv"><div class="feat-icon">🔗</div><h3>Auto-connect accounts</h3><p>Link all your banks, credit cards, and investments in seconds. 10,000+ institutions supported.</p><div class="feat-n">01</div></div>
+      <div class="feat-card rv"><div class="feat-icon">🧠</div><h3>Smart categorization</h3><p>AI automatically sorts every transaction. Learns from your corrections to get sharper over time.</p><div class="feat-n">02</div></div>
+      <div class="feat-card rv"><div class="feat-icon">🎯</div><h3>Goal tracking</h3><p>Set savings goals and watch them grow. Emergency fund, vacation, house — we'll show you how.</p><div class="feat-n">03</div></div>
+      <div class="feat-card rv"><div class="feat-icon">🔔</div><h3>Instant alerts</h3><p>Get notified the moment you're charged, go over budget, or receive a payment. Zero surprises.</p><div class="feat-n">04</div></div>
+      <div class="feat-card rv"><div class="feat-icon">📈</div><h3>Net worth tracking</h3><p>See your total picture — assets minus liabilities — updated live every day. Watch it grow.</p><div class="feat-n">05</div></div>
+      <div class="feat-card rv"><div class="feat-icon">🔒</div><h3>Bank-grade security</h3><p>Read-only, 256-bit encrypted, biometric login. We never move, hold, or touch your money.</p><div class="feat-n">06</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ HOW IT WORKS ═══════════ -->
+<section id="how" class="section">
+  <div class="wrap">
+    <div class="how-grid">
+      <div>
+        <div class="eyebrow rv">How it works</div>
+        <h2 class="rv" style="margin-bottom:2.5rem">Up and running<br>in 3 minutes</h2>
+        <div class="how-steps">
+          <div class="how-step active rv"><div class="sn">01</div><div class="sb"><h4>Create your account</h4><p>Sign up in 30 seconds. No credit card, no commitment. Just your email.</p></div></div>
+          <div class="how-step rv"><div class="sn">02</div><div class="sb"><h4>Connect your banks</h4><p>Search your bank, log in securely — Pulse pulls in your full history automatically.</p></div></div>
+          <div class="how-step rv"><div class="sn">03</div><div class="sb"><h4>See your full picture</h4><p>Net worth, spending by category, upcoming bills — all in one clean dashboard.</p></div></div>
+          <div class="how-step rv"><div class="sn">04</div><div class="sb"><h4>Set goals &amp; grow</h4><p>Tell Pulse what you're saving for. We'll build a plan and keep you accountable.</p></div></div>
+        </div>
+      </div>
+      <div class="how-visual rvr">
+        <div class="viz-panel">
+          <div class="vp-lbl">Monthly Spending</div>
+          <div class="vp-big">$2,847</div>
+          <div class="vp-sub">↓ 12% vs last month — great work!</div>
+          <div class="vp-bars">
+            <div class="vb lo" style="height:38%"></div>
+            <div class="vb lo" style="height:55%"></div>
+            <div class="vb hi" style="height:45%"></div>
+            <div class="vb lo" style="height:32%"></div>
+            <div class="vb lo" style="height:60%"></div>
+            <div class="vb hi" style="height:88%"></div>
+            <div class="vb lo" style="height:50%"></div>
+          </div>
+          <div class="vp-months">
+            <div class="vm">Jun</div><div class="vm">Jul</div><div class="vm">Aug</div>
+            <div class="vm">Sep</div><div class="vm">Oct</div><div class="vm">Nov</div><div class="vm">Dec</div>
+          </div>
+          <div class="vp-row">
+            <div class="vp-mini"><div class="vp-mini-l">Largest expense</div><div class="vp-mini-v">🏠 Rent</div><div class="vp-mini-s">$1,200</div></div>
+            <div class="vp-mini"><div class="vp-mini-l">Daily average</div><div class="vp-mini-v">$91.84</div><div class="vp-mini-s" style="color:var(--muted)">per day</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ VIDEO ═══════════ -->
+<section id="vid">
+  <div class="vid-inner wrap">
+    <div class="vid-head rv">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:.9rem">Product demo</div>
+      <h2>See Pulse in action</h2>
+      <p class="section-sub">Watch how it takes under 3 minutes to connect your bank and get your full financial picture.</p>
+    </div>
+    <div class="vid-box rv" id="vid-box">
+      <!-- Thumbnail shown before play — real YouTube thumbnail -->
+      <img
+        id="vid-thumb"
+        src="https://img.youtube.com/vi/NVGuFdX5guE/maxresdefault.jpg"
+        alt="Pulse App product demo thumbnail"
+        style="width:100%;height:100%;object-fit:cover;display:block;"
+      >
+      <!-- iframe injected on click to bypass autoplay policy -->
+      <div class="vid-overlay" id="vid-overlay" onclick="playVid()">
+        <div class="play-ring"><div class="play-tri"></div></div>
+      </div>
+      <div class="vid-cap">3 min · Full product walkthrough</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PRICING ═══════════ -->
+<section id="pricing" class="section">
+  <div class="wrap">
+    <div class="pricing-hd rv">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:.9rem">Pricing</div>
+      <h2>Simple, honest pricing</h2>
+      <p class="section-sub">Start free, upgrade when you need more. No hidden fees. Cancel anytime.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card rv">
+        <div class="price-tier">Free</div>
+        <div class="price-amt">$0</div>
+        <div class="price-per">forever</div>
+        <div class="price-hr"></div>
+        <ul class="price-list">
+          <li>2 connected accounts</li>
+          <li>30 days transaction history</li>
+          <li>Basic spending categories</li>
+          <li>Monthly summary reports</li>
+          <li>Mobile app access</li>
+        </ul>
+        <button class="price-btn pb-dark" onclick="scrollTo('lead')">Get started free</button>
+      </div>
+      <div class="price-card hot rv">
+        <div class="price-badge">Most popular</div>
+        <div class="price-tier">Pro</div>
+        <div class="price-amt">$9</div>
+        <div class="price-per">/month · billed monthly</div>
+        <div class="price-hr"></div>
+        <ul class="price-list">
+          <li>Unlimited accounts</li>
+          <li>Full transaction history</li>
+          <li>AI smart categorization</li>
+          <li>Goal tracking &amp; budgets</li>
+          <li>Bill prediction &amp; alerts</li>
+          <li>Net worth dashboard</li>
+          <li>Export CSV / PDF</li>
+        </ul>
+        <button class="price-btn pb-black" onclick="scrollTo('lead')">Start 30-day free trial</button>
+      </div>
+      <div class="price-card rv">
+        <div class="price-tier">Family</div>
+        <div class="price-amt">$19</div>
+        <div class="price-per">/month · up to 5 members</div>
+        <div class="price-hr"></div>
+        <ul class="price-list">
+          <li>Everything in Pro</li>
+          <li>Up to 5 family profiles</li>
+          <li>Shared household budget</li>
+          <li>Family net worth view</li>
+          <li>Children's allowance tracker</li>
+          <li>Priority support</li>
+        </ul>
+        <button class="price-btn pb-dark" onclick="scrollTo('lead')">Start free trial</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ TESTIMONIALS ═══════════ -->
+<section id="testi" class="section">
+  <div class="wrap">
+    <div class="testi-hd rv">
+      <div class="eyebrow" style="justify-content:center;margin-bottom:.9rem">Social proof</div>
+      <h2>People love Pulse</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card rv">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-txt">"I've tried every budget app. Pulse is the first one I actually kept using past month two. The automatic categorization is scary accurate."</p>
+        <div class="testi-author"><div class="testi-av" style="background:var(--lime)">S</div><div><div class="testi-name">Sarah Chen</div><div class="testi-role">Product Designer · San Francisco</div></div></div>
+      </div>
+      <div class="testi-card rv">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-txt">"Went from no idea where my paycheck went to saving $600/month in 60 days. Seeing the charts makes you want to spend less. Amazing."</p>
+        <div class="testi-author"><div class="testi-av" style="background:#a5b4fc">M</div><div><div class="testi-name">Marcus Johnson</div><div class="testi-role">Software Engineer · Austin</div></div></div>
+      </div>
+      <div class="testi-card rv">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-txt">"The family plan changed everything. My partner and I finally talk about money without arguing. We see the same picture now. Genuinely life-changing."</p>
+        <div class="testi-author"><div class="testi-av" style="background:#fb923c">R</div><div><div class="testi-name">Rachel &amp; Tom Park</div><div class="testi-role">Parents · Seattle</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LEAD CAPTURE ═══════════ -->
+<section id="lead">
+  <div style="max-width:var(--max);margin:0 auto;padding:7rem var(--pad)">
+    <div class="lead-box">
+      <div class="lead-glow"></div>
+      <div class="lead-layout">
+        <!-- Left -->
+        <div class="rvl">
+          <div class="eyebrow">Early access</div>
+          <h2>Join the waitlist.<br>It's <span style="color:var(--lime)">free.</span></h2>
+          <p>Be first when we open to new users. Beta members get Pro free for 6 months — no credit card needed.</p>
+          <div class="lead-perks">
+            <span class="perk">✓ No credit card</span>
+            <span class="perk">✓ Cancel anytime</span>
+            <span class="perk">✓ 6 months free Pro</span>
+          </div>
+          <div class="lead-social">
+            <div class="social-ava">
+              <div class="s-av" style="background:var(--lime)">S</div>
+              <div class="s-av" style="background:#a5b4fc">M</div>
+              <div class="s-av" style="background:#fb923c">R</div>
+              <div class="s-av" style="background:#34d399">J</div>
+            </div>
+            <span>12,847 people already on the list</span>
+          </div>
+        </div>
+        <!-- Right: form -->
+        <div class="rvr">
+          <form class="lead-form" id="leadForm" novalidate onsubmit="handleForm(event)">
+            <div class="form-2col">
+              <div class="fg"><label>First name *</label><input type="text" placeholder="Alex" required/></div>
+              <div class="fg"><label>Last name *</label><input type="text" placeholder="Johnson" required/></div>
+            </div>
+            <div class="fg"><label>Email address *</label><input type="email" placeholder="alex@example.com" required/></div>
+            <div class="fg">
+              <label>Biggest money challenge?</label>
+              <select>
+                <option value="">Select one...</option>
+                <option>I don't know where my money goes</option>
+                <option>I can't stick to a budget</option>
+                <option>I want to save more but don't know how</option>
+                <option>I have debt I'm paying off</option>
+                <option>I want to grow my investments</option>
+                <option>Planning a big purchase</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label>Your platform</label>
+              <select>
+                <option value="">Select...</option>
+                <option>iOS (iPhone)</option>
+                <option>Android</option>
+                <option>Both</option>
+                <option>Web browser</option>
+              </select>
+            </div>
+            <button type="submit" class="lead-submit">Claim my early access spot →</button>
+            <p class="form-micro">We'll never share your data. Unsubscribe anytime.</p>
+          </form>
+          <div class="form-ok" id="formOk">
+            <div class="ok-icon">🎉</div>
+            <div class="ok-title">You're on the list!</div>
+            <p class="ok-sub">We'll email you the moment Pulse opens. Your 6-month Pro credit is already saved.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FAQ ═══════════ -->
+<section id="faq" class="section">
+  <div class="wrap">
+    <div class="faq-layout">
+      <div class="rvl">
+        <div class="eyebrow">FAQ</div>
+        <h2>Questions,<br>answered.</h2>
+        <p style="margin-top:1rem;margin-bottom:2rem">Still curious? <a href="#lead" style="color:var(--lime);font-weight:600">Join the waitlist</a> and ask us directly — we reply to every email.</p>
+        <div class="faq-cta-mini">
+          <div class="mini-l">Average response time</div>
+          <div class="mini-v">&lt; 2 hours</div>
+          <div class="mini-s">Mon–Fri, 9am–6pm EST</div>
+        </div>
+      </div>
+      <div class="faq-list rvr">
+        <div class="faq-item open">
+          <div class="faq-q"><span>Is Pulse really free to start?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a"><div class="faq-a-in">Yes, completely. The Free plan is free forever — no credit card, no trial period. Upgrade to Pro when you want more accounts and advanced features.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>How do you keep my data secure?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a"><div class="faq-a-in">We use 256-bit AES encryption, bank-level SSL, and read-only account access. We're SOC 2 Type II certified. Your banking credentials go directly to Plaid — we never store them.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>Which banks do you support?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a"><div class="faq-a-in">Over 10,000 institutions in the US, Canada, and UK — Chase, Bank of America, Wells Fargo, Capital One, all major credit unions and more. If yours isn't there, we'll add it.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>Can Pulse move or transfer my money?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a"><div class="faq-a-in">Absolutely not. Pulse is read-only. We see balances and transactions — we have zero ability to initiate transfers, payments, or any movement of funds. Period.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>Do you sell my financial data?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a"><div class="faq-a-in">Never. We make money from subscriptions only. We do not sell, rent, or share your data with advertisers or third parties. Full stop.</div></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>What happens when I cancel Pro?</span><div class="faq-ico">+</div></div>
+          <div class="faq-a"><div class="faq-a-in">You drop back to Free — all your data stays intact, you keep your history and connected accounts. No data is ever deleted when you downgrade.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-grid">
+    <div class="f-brand">
+      <div class="f-logo">Pulse<span>.</span></div>
+      <p>Personal finance tracking that's actually worth using. Know your money. Grow your wealth.</p>
+    </div>
+    <div class="f-col"><h5>Product</h5><ul><li><a href="#">Features</a></li><li><a href="#">Pricing</a></li><li><a href="#">Security</a></li><li><a href="#">Changelog</a></li><li><a href="#">Roadmap</a></li></ul></div>
+    <div class="f-col"><h5>Company</h5><ul><li><a href="#">About</a></li><li><a href="#">Blog</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div class="f-col"><h5>Legal</h5><ul><li><a href="#">Privacy Policy</a></li><li><a href="#">Terms of Service</a></li><li><a href="#">Cookie Policy</a></li><li><a href="#">Security</a></li></ul></div>
+  </div>
+  <div class="footer-btm">
+    <p>© 2025 Pulse Financial Inc. All rights reserved.</p>
+    <div class="f-socials">
+      <a class="f-soc" href="#" aria-label="Twitter">𝕏</a>
+      <a class="f-soc" href="#" aria-label="LinkedIn">in</a>
+      <a class="f-soc" href="#" aria-label="Instagram">◎</a>
+      <a class="f-soc" href="#" aria-label="GitHub">⌬</a>
+    </div>
+  </div>
+</footer>
+
+<script src="index.js">
+</script>
+</body>
+</html>

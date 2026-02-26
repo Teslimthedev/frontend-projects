@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus — AI-Powered Workflow Automation</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="logo">Nexus</div>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#" class="btn btn-ghost">Log in</a>
+    <a href="#contact" class="btn btn-primary">Start free trial</a>
+  </div>
+  <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#features" onclick="closeMobileMenu()">Features</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Pricing</a>
+  <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+  <a href="#contact" onclick="closeMobileMenu()">Contact</a>
+  <a href="#contact" class="btn btn-primary btn-lg" onclick="closeMobileMenu()">Start free trial</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="hero-content">
+    <div class="badge"><span class="badge-dot"></span> Now with AI-powered automation</div>
+    <h1>Automate your workflow.<br><span class="gradient-text">Ship 10× faster.</span></h1>
+    <p class="hero-sub">Nexus connects your tools, automates repetitive work, and surfaces insights — so your team can focus on what actually matters.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-primary btn-lg">Start free trial →</a>
+      <a href="#features" class="btn btn-outline btn-lg">See how it works</a>
+    </div>
+    <div class="hero-social-proof">
+      <div class="avatars">
+        <span class="av1">AK</span>
+        <span class="av2">SL</span>
+        <span class="av3">MR</span>
+        <span class="av4">PJ</span>
+        <span class="av5">CW</span>
+      </div>
+      <div>
+        <div class="stars">★★★★★</div>
+        <span>Trusted by <strong>14,000+</strong> teams worldwide</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<div style="padding: 0 5% 5rem; position: relative;">
+  <div class="hero-visual reveal">
+    <div class="dashboard-frame" style="position:relative;">
+      <div class="glow-line"></div>
+      <div class="frame-bar">
+        <div class="frame-dot fd-red"></div>
+        <div class="frame-dot fd-yellow"></div>
+        <div class="frame-dot fd-green"></div>
+        <div class="frame-url">app.nexus.io/dashboard</div>
+      </div>
+      <div class="dashboard-body">
+        <div class="dash-sidebar">
+          <div class="dash-nav-item active">📊 &nbsp;Overview</div>
+          <div class="dash-nav-item">⚡ &nbsp;Automations</div>
+          <div class="dash-nav-item">🔗 &nbsp;Integrations</div>
+          <div class="dash-nav-item">📈 &nbsp;Analytics</div>
+          <div class="dash-nav-item">👥 &nbsp;Team</div>
+          <div class="dash-nav-item">⚙️ &nbsp;Settings</div>
+        </div>
+        <div class="dash-main">
+          <div class="dash-stats">
+            <div class="stat-card">
+              <div class="stat-label">Tasks Automated</div>
+              <div class="stat-val" style="background:linear-gradient(135deg,#4f8eff,#a259ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">2,847</div>
+              <div class="stat-change">↑ 24% this week</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Time Saved</div>
+              <div class="stat-val" style="background:linear-gradient(135deg,#00d4aa,#4fdec8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">184h</div>
+              <div class="stat-change">↑ 18% this month</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Active Workflows</div>
+              <div class="stat-val">36</div>
+              <div class="stat-change" style="color:#a259ff;">↑ 6 new added</div>
+            </div>
+          </div>
+          <div class="dash-chart">
+            <div class="chart-label">Automation runs — last 7 days</div>
+            <div class="chart-bars">
+              <div class="chart-bar"></div>
+              <div class="chart-bar"></div>
+              <div class="chart-bar"></div>
+              <div class="chart-bar"></div>
+              <div class="chart-bar"></div>
+              <div class="chart-bar"></div>
+              <div class="chart-bar"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGOS -->
+<div id="logos">
+  <p class="logos-label">Trusted by teams at leading companies</p>
+  <div class="logos-track">
+    <div class="logo-item">Stripe</div>
+    <div class="logo-item">Notion</div>
+    <div class="logo-item">Linear</div>
+    <div class="logo-item">Vercel</div>
+    <div class="logo-item">Figma</div>
+    <div class="logo-item">Loom</div>
+    <div class="logo-item">Airtable</div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="blob"></div>
+  <div class="section-head reveal">
+    <div class="section-tag">Features</div>
+    <h2 class="section-title">Everything your team<br>needs to move fast</h2>
+    <p class="section-sub">Built for modern teams who need to ship quickly without sacrificing quality or visibility.</p>
+  </div>
+
+  <div class="features-layout">
+    <div class="feature-card large reveal">
+      <div>
+        <div class="feature-icon fi-blue">⚡</div>
+        <h3>Visual Workflow Builder</h3>
+        <p>Drag-and-drop automation builder that anyone on your team can use. Connect your tools in minutes without writing a single line of code. Over 200+ integrations ready to go.</p>
+      </div>
+      <div class="feature-visual">
+        <div class="flow-nodes">
+          <div class="node">📧 Gmail</div>
+          <div class="node-arrow">→</div>
+          <div class="node">🤖 AI Filter</div>
+          <div class="node-arrow">→</div>
+          <div class="node">✅ Notion</div>
+          <div class="node-arrow">→</div>
+          <div class="node">🔔 Slack</div>
+        </div>
+        <div style="margin-top:1.2rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <div class="node" style="background:rgba(0,212,170,0.1);border-color:rgba(0,212,170,0.2);color:#4fdec8;">● Live</div>
+          <div class="node" style="opacity:0.5;">Trigger: New email</div>
+          <div class="node" style="opacity:0.5;">Filter: Priority</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature-card reveal">
+      <div class="feature-icon fi-purple">🧠</div>
+      <h3>AI-Powered Insights</h3>
+      <p>Nexus learns your team's patterns and proactively surfaces bottlenecks, suggests optimizations, and forecasts workload — before issues arise.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <div class="feature-icon fi-teal">🔗</div>
+      <h3>200+ Integrations</h3>
+      <p>Connect Slack, Notion, GitHub, Jira, HubSpot, Stripe and more. One unified workspace for your entire stack.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <div class="feature-icon fi-orange">📊</div>
+      <h3>Real-Time Analytics</h3>
+      <p>Live dashboards showing automation health, time saved, error rates, and team productivity — updated every 30 seconds.</p>
+    </div>
+
+    <div class="feature-card reveal">
+      <div class="feature-icon fi-blue">🔒</div>
+      <h3>Enterprise Security</h3>
+      <p>SOC 2 Type II certified. End-to-end encryption, SSO, RBAC, and full audit logs. Your data stays yours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="blob"></div>
+  <div class="blob"></div>
+  <div class="section-head reveal" style="text-align:center;">
+    <div class="section-tag" style="justify-content:center;">Pricing</div>
+    <h2 class="section-title">Simple, transparent pricing</h2>
+    <p class="section-sub" style="margin:0 auto;">Start free. Scale as you grow. No hidden fees, no surprises.</p>
+  </div>
+
+  <div class="pricing-toggle reveal" style="justify-content:center;">
+    <span class="toggle-label active" id="monthLabel">Monthly</span>
+    <div class="toggle-track" id="toggleTrack" onclick="toggleBilling()">
+      <div class="toggle-thumb"></div>
+    </div>
+    <span class="toggle-label" id="annualLabel">Annual</span>
+    <span class="save-badge">Save 30%</span>
+  </div>
+
+  <div class="pricing-grid reveal">
+    <!-- Starter -->
+    <div class="pricing-card">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="0" data-annual="0">0</span></div>
+      <div class="plan-period">Free forever · No credit card needed</div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Up to 5 automations</li>
+        <li><span class="check">✓</span> 500 tasks/month</li>
+        <li><span class="check">✓</span> 3 integrations</li>
+        <li><span class="check">✓</span> Basic analytics</li>
+        <li class="dimmed"><span class="check">✓</span> AI insights</li>
+        <li class="dimmed"><span class="check">✓</span> Priority support</li>
+      </ul>
+      <a href="#contact" class="btn btn-outline" style="width:100%;justify-content:center;">Get started free</a>
+    </div>
+
+    <!-- Pro (Popular) -->
+    <div class="pricing-card popular">
+      <div class="popular-tag">Most Popular</div>
+      <div class="plan-name">Pro</div>
+      <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="49" data-annual="34">49</span></div>
+      <div class="plan-period">per seat / month · billed <span class="billing-period">monthly</span></div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Unlimited automations</li>
+        <li><span class="check">✓</span> 50,000 tasks/month</li>
+        <li><span class="check">✓</span> 50+ integrations</li>
+        <li><span class="check">✓</span> Advanced analytics</li>
+        <li><span class="check">✓</span> AI insights & suggestions</li>
+        <li><span class="check">✓</span> Priority support</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center;">Start free trial →</a>
+    </div>
+
+    <!-- Enterprise -->
+    <div class="pricing-card">
+      <div class="plan-name">Enterprise</div>
+      <div class="plan-price"><sup>$</sup><span class="price-val" data-monthly="149" data-annual="99">149</span></div>
+      <div class="plan-period">per seat / month · billed <span class="billing-period">monthly</span></div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Everything in Pro</li>
+        <li><span class="check">✓</span> Unlimited tasks</li>
+        <li><span class="check">✓</span> 200+ integrations</li>
+        <li><span class="check">✓</span> Custom workflows</li>
+        <li><span class="check">✓</span> SSO & RBAC & audit logs</li>
+        <li><span class="check">✓</span> Dedicated account manager</li>
+      </ul>
+      <a href="#contact" class="btn btn-ghost" style="width:100%;justify-content:center;">Contact sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="max-width:760px;margin:0 auto;padding:6rem 5%;">
+  <div class="section-head reveal" style="text-align:center;">
+    <div class="section-tag" style="justify-content:center;">FAQ</div>
+    <h2 class="section-title">Questions? We have answers.</h2>
+    <p class="section-sub" style="margin:0 auto;">Everything you need to know before getting started.</p>
+  </div>
+
+  <div class="faq-list reveal">
+    <div class="faq-item open">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Do I need any coding skills to use Nexus?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">Not at all. Nexus is built for everyone — from founders and marketers to operations teams. Our visual drag-and-drop builder lets you create powerful automations without writing a single line of code.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Can I cancel my subscription anytime?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">Yes, absolutely. You can cancel anytime directly from your dashboard. No long-term contracts, no cancellation fees. If you cancel, you'll retain access until the end of your billing period.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>How does the free trial work?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">Every paid plan comes with a 14-day free trial — no credit card required. You get full access to all features so you can test everything before committing. After 14 days, choose a plan or continue with our free Starter tier.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>What integrations does Nexus support?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">Nexus integrates with 200+ tools including Slack, Notion, GitHub, HubSpot, Stripe, Jira, Google Workspace, Airtable, and many more. We're continuously adding new integrations based on user requests.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Is my data secure with Nexus?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">Security is our top priority. Nexus is SOC 2 Type II certified, uses AES-256 encryption at rest and in transit, offers SSO and two-factor authentication, and maintains full audit logs for Enterprise plans.</div>
+      </div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span>Can I migrate from another automation tool?</span>
+        <div class="faq-icon">+</div>
+      </div>
+      <div class="faq-a">
+        <div class="faq-a-inner">Yes! We offer white-glove migration support for teams coming from Zapier, Make, or other automation tools. Our onboarding team will help you recreate your existing workflows and get you set up quickly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="blob"></div>
+  <div class="contact-wrap">
+    <div class="reveal" style="text-align:center;">
+      <div class="section-tag" style="justify-content:center;">Contact</div>
+      <h2 class="section-title">Ready to automate?<br>Let's talk.</h2>
+      <p class="section-sub" style="margin:0 auto;">Start your free trial or get in touch — our team usually responds within 2 hours.</p>
+    </div>
+    <div class="contact-card reveal">
+      <form id="contactForm" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First name</label>
+            <input type="text" id="fname" placeholder="Alex" required />
+          </div>
+          <div class="form-group">
+            <label for="lname">Last name</label>
+            <input type="text" id="lname" placeholder="Johnson" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Work email</label>
+          <input type="email" id="email" placeholder="alex@company.com" required />
+        </div>
+        <div class="form-group">
+          <label for="plan">Interested in</label>
+          <select id="plan">
+            <option value="">Select a plan...</option>
+            <option>Starter (Free)</option>
+            <option>Pro — $49/month</option>
+            <option>Enterprise — $149/month</option>
+            <option>Just exploring</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Message (optional)</label>
+          <textarea id="message" placeholder="Tell us about your team and what you'd like to automate..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;">
+          Send message →
+        </button>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <div class="success-icon">✓</div>
+        <strong>Message sent!</strong>
+        <p style="color:var(--muted);font-size:0.9rem;">We'll be in touch within 2 hours. Check your inbox!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="footer-logo">Nexus</div>
+      <p class="footer-desc">The AI-powered workflow automation platform for modern teams. Ship faster, work smarter.</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#">Integrations</a></li>
+          <li><a href="#">Changelog</a></li>
+          <li><a href="#">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">Terms</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Cookies</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Nexus, Inc. All rights reserved.</p>
+    <div class="social-links">
+      <a href="#" class="social-link" aria-label="Twitter">𝕏</a>
+      <a href="#" class="social-link" aria-label="LinkedIn">in</a>
+      <a href="#" class="social-link" aria-label="GitHub">gh</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

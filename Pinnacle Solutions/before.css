@@ -1,0 +1,246 @@
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      background: #f0f0f0;
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Header */
+    #header {
+      background: #003399;
+      color: white;
+      padding: 10px 20px;
+      overflow: hidden;
+    }
+
+    #header h1 {
+      float: left;
+      font-size: 24px;
+      margin: 10px 0;
+      font-weight: bold;
+      color: #ffff00;
+      text-transform: uppercase;
+    }
+
+    #nav {
+      float: right;
+      margin-top: 15px;
+    }
+
+    #nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 15px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    #nav a:hover {
+      text-decoration: underline;
+      color: #ffff00;
+    }
+
+    /* Banner */
+    #banner {
+      background: #1a1a8c;
+      color: white;
+      text-align: center;
+      padding: 30px 20px;
+      border-bottom: 4px solid #ffcc00;
+    }
+
+    #banner h2 {
+      font-size: 22px;
+      margin: 0 0 10px 0;
+      color: #ffffff;
+    }
+
+    #banner p {
+      font-size: 13px;
+      margin: 0 0 20px 0;
+      color: #cccccc;
+    }
+
+    .btn-old {
+      display: inline-block;
+      background: #ffcc00;
+      color: #000000;
+      padding: 8px 18px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      border: 2px solid #cc9900;
+      cursor: pointer;
+    }
+
+    .btn-old:hover {
+      background: #ffaa00;
+    }
+
+    .btn-old-outline {
+      display: inline-block;
+      background: transparent;
+      color: #ffffff;
+      padding: 8px 18px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      border: 2px solid #ffffff;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+
+    /* Layout */
+    #wrapper {
+      max-width: 960px;
+      margin: 0 auto;
+      background: white;
+    }
+
+    #content {
+      float: left;
+      width: 650px;
+      padding: 20px;
+    }
+
+    #sidebar {
+      float: right;
+      width: 250px;
+      padding: 15px;
+      background: #eeeeee;
+      border-left: 1px solid #cccccc;
+      min-height: 500px;
+    }
+
+    /* Services section */
+    h3 {
+      font-size: 16px;
+      color: #003399;
+      border-bottom: 2px solid #003399;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+
+    .services-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    .services-table td {
+      padding: 10px;
+      border: 1px solid #cccccc;
+      vertical-align: top;
+      width: 50%;
+      background: #f9f9f9;
+    }
+
+    .services-table td h4 {
+      margin: 0 0 5px 0;
+      color: #003399;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .services-table td p {
+      margin: 0;
+      font-size: 12px;
+      color: #555;
+    }
+
+    /* Sidebar */
+    #sidebar h3 {
+      font-size: 14px;
+      color: #003399;
+      border-bottom: 1px solid #cccccc;
+      margin-top: 0;
+    }
+
+    #sidebar ul {
+      padding-left: 15px;
+      margin: 10px 0;
+    }
+
+    #sidebar ul li {
+      font-size: 12px;
+      margin-bottom: 5px;
+      color: #333;
+    }
+
+    #sidebar ul li a {
+      color: #003399;
+      text-decoration: none;
+    }
+
+    #sidebar ul li a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-box {
+      background: #003399;
+      color: white;
+      padding: 10px;
+      text-align: center;
+      margin-top: 15px;
+      font-size: 12px;
+    }
+
+    .contact-box a {
+      color: #ffff00;
+    }
+
+    /* Testimonials */
+    .testimonial {
+      background: #f5f5f5;
+      border-left: 3px solid #003399;
+      padding: 8px 12px;
+      margin: 10px 0;
+      font-size: 12px;
+      font-style: italic;
+      color: #555;
+    }
+
+    /* Stats */
+    #stats {
+      background: #cccccc;
+      padding: 15px 20px;
+      overflow: hidden;
+      clear: both;
+      border-top: 2px solid #999;
+      border-bottom: 2px solid #999;
+    }
+
+    .stat-item {
+      float: left;
+      width: 25%;
+      text-align: center;
+    }
+
+    .stat-item .num {
+      font-size: 26px;
+      font-weight: bold;
+      color: #003399;
+    }
+
+    .stat-item .label {
+      font-size: 11px;
+      color: #555;
+      text-transform: uppercase;
+    }
+
+    /* Footer */
+    #footer {
+      background: #222222;
+      color: #aaaaaa;
+      padding: 20px;
+      text-align: center;
+      font-size: 11px;
+      clear: both;
+    }
+
+    #footer a { color: #aaaaaa; }
+
+    /* Clearfix */
+    .clearfix::after { content: ''; display: block; clear: both; }

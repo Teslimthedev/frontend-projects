@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Teslim Adedoyin — Front-End & Web Developer. Building clean, responsive, pixel-perfect, high-converting websites and landing pages.">
+  <title>Teslim Adedoyin — Front-End Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+/* ═══════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════ */
+:root {
+  --ink:     #0a0a0a;
+  --ink2:    #111111;
+  --surface: #141414;
+  --cream:   #f0ebe3;
+  --cream2:  #e8e2d8;
+  --muted:   #6b6560;
+  --border:  rgba(240,235,227,.08);
+  --border2: rgba(240,235,227,.14);
+  --gold:    #f5a623;
+  --gold2:   #e8920f;
+  --gold-glow: rgba(245,166,35,.18);
+
+  --font-h: 'Playfair Display', Georgia, serif;
+  --font-b: 'DM Sans', system-ui, sans-serif;
+  --font-m: 'DM Mono', monospace;
+
+  --max: 1160px;
+  --pad: clamp(1.25rem, 5vw, 3rem);
+  --r: 8px;
+  --r-lg: 16px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-b);
+  background: var(--ink);
+  color: var(--cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img { display: block; max-width: 100%; }
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: var(--font-b); }
+
+/* ── Noise grain overlay ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 1000; pointer-events: none;
+  opacity: .028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px;
+}
+
+/* ═══════════════════════════════════════════
+   SCROLLBAR
+═══════════════════════════════════════════ */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--ink); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 99px; }
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  padding: 1.2rem var(--pad);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background .3s, border-color .3s;
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled {
+  background: rgba(10,10,10,.92);
+  border-bottom-color: var(--border);
+  backdrop-filter: blur(12px);
+}
+.nav-logo {
+  font-family: var(--font-h); font-size: 1.1rem; font-weight: 900;
+  color: var(--cream); letter-spacing: -.01em;
+}
+.nav-logo em { color: var(--gold); font-style: normal; }
+.nav-links {
+  display: flex; align-items: center; gap: 2rem; list-style: none;
+}
+.nav-links a {
+  font-size: .82rem; font-weight: 500; color: var(--muted);
+  letter-spacing: .03em; transition: color .2s;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-cta {
+  font-size: .8rem; font-weight: 600;
+  background: var(--gold); color: var(--ink);
+  padding: .5rem 1.2rem; border-radius: 99px;
+  transition: background .2s, transform .2s;
+}
+.nav-cta:hover { background: var(--gold2); transform: translateY(-1px); }
+.nav-hb {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 4px;
+}
+.nav-hb span {
+  display: block; width: 22px; height: 1.5px;
+  background: var(--cream); border-radius: 2px; transition: all .3s;
+}
+
+/* Mobile drawer */
+.nav-drawer {
+  display: none; position: fixed; inset: 0; z-index: 490;
+  background: var(--ink2); flex-direction: column;
+  align-items: center; justify-content: center; gap: 2.5rem;
+}
+.nav-drawer.open { display: flex; }
+.nav-drawer a {
+  font-family: var(--font-h); font-size: 2.2rem; font-weight: 700;
+  color: var(--cream); transition: color .2s;
+}
+.nav-drawer a:hover { color: var(--gold); }
+.nav-drawer-close {
+  position: absolute; top: 1.5rem; right: var(--pad);
+  background: none; border: none; color: var(--muted);
+  font-size: 1.5rem; line-height: 1;
+}
+
+/* ═══════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════ */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0 var(--pad) clamp(3rem, 6vw, 5rem);
+  position: relative; overflow: hidden;
+}
+
+/* Animated background grid */
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(240,235,227,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240,235,227,.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero-grid::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 60% 40%, rgba(245,166,35,.06), transparent 70%);
+}
+
+/* Hero photo — top right of hero */
+.hero-photo-wrap {
+  position: absolute;
+  top: clamp(5rem, 10vh, 8rem);
+  right: clamp(4rem, 8vw, 8rem);
+  z-index: 2;
+}
+.hero-photo {
+  width: clamp(140px, 14vw, 200px);
+  height: clamp(140px, 14vw, 200px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2.5px solid var(--border2);
+  background: var(--surface);
+  position: relative;
+  box-shadow: 0 0 0 8px rgba(245,166,35,.07), 0 20px 60px rgba(0,0,0,.5);
+  transition: box-shadow .3s;
+}
+.hero-photo:hover {
+  box-shadow: 0 0 0 8px rgba(245,166,35,.14), 0 24px 70px rgba(0,0,0,.6);
+}
+.hero-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center;
+  display: block;
+}
+/* Placeholder shown when no photo is set */
+.hero-photo-placeholder {
+  width: 100%; height: 100%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: .4rem; padding: 1rem; text-align: center;
+  background: var(--surface);
+  cursor: pointer;
+}
+.hero-photo-placeholder span {
+  font-size: 1.6rem; line-height: 1;
+}
+.hero-photo-placeholder p {
+  font-family: var(--font-m); font-size: .55rem;
+  color: var(--muted); letter-spacing: .06em;
+  text-transform: uppercase; line-height: 1.5;
+}
+/* Gold ring decoration */
+.hero-photo-ring {
+  position: absolute;
+  width: calc(clamp(140px, 14vw, 200px) + 28px);
+  height: calc(clamp(140px, 14vw, 200px) + 28px);
+  border-radius: 50%;
+  border: 1px dashed rgba(245,166,35,.25);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin-ring 18s linear infinite;
+  pointer-events: none;
+}
+.hero-photo-ring::before {
+  content: '';
+  position: absolute;
+  width: 6px; height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  top: -3px; left: 50%; transform: translateX(-50%);
+}
+@keyframes spin-ring { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+/* Hide ring and resize photo on mobile */
+@media (max-width: 640px) {
+  .hero-photo-wrap {
+    position: static;
+    display: flex; justify-content: flex-start;
+    margin-bottom: 1.5rem;
+    order: -1;
+  }
+  .hero-photo {
+    width: 80px; height: 80px;
+  }
+  .hero-photo-ring { display: none; }
+}
+
+/* Floating label top-right */
+.hero-tag {
+  position: absolute; top: clamp(5rem, 10vw, 7rem); right: var(--pad);
+  font-family: var(--font-m); font-size: .68rem; color: var(--muted);
+  letter-spacing: .12em; text-transform: uppercase;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+}
+
+/* Available badge */
+.hero-avail {
+  display: inline-flex; align-items: center; gap: .5rem;
+  font-family: var(--font-m); font-size: .7rem; color: var(--muted);
+  letter-spacing: .06em; margin-bottom: 2rem;
+}
+.avail-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
+  box-shadow: 0 0 0 3px rgba(74,222,128,.15);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%,100% { box-shadow: 0 0 0 3px rgba(74,222,128,.15); }
+  50%      { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+}
+
+/* Giant editorial name */
+.hero-name {
+  font-family: var(--font-h);
+  font-size: clamp(3.5rem, 10vw, 9.5rem);
+  font-weight: 900; line-height: .92;
+  letter-spacing: -.04em; color: var(--cream);
+  margin-bottom: .5rem;
+  overflow: hidden;
+}
+.hero-name .line { display: block; }
+.hero-name .line-accent { color: transparent; -webkit-text-stroke: 1.5px var(--cream2); }
+.hero-name .gold-dot { color: var(--gold); }
+
+.hero-role {
+  font-family: var(--font-m); font-size: clamp(.75rem, 1.2vw, .88rem);
+  color: var(--muted); letter-spacing: .1em; text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+.hero-role span { color: var(--gold); }
+
+.hero-bottom {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 2rem;
+}
+.hero-bio {
+  font-size: clamp(.9rem, 1.4vw, 1.05rem); color: var(--muted);
+  max-width: 420px; line-height: 1.75; font-weight: 300;
+}
+.hero-bio strong { color: var(--cream); font-weight: 500; }
+.hero-actions {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 1rem;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: .5rem;
+  background: var(--gold); color: var(--ink);
+  padding: .85rem 2rem; border-radius: 99px;
+  font-size: .88rem; font-weight: 700;
+  transition: all .22s; border: none;
+}
+.btn-primary:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 8px 28px var(--gold-glow); }
+.hero-scroll {
+  font-family: var(--font-m); font-size: .65rem; color: var(--muted);
+  letter-spacing: .1em; text-transform: uppercase;
+  display: flex; align-items: center; gap: .5rem;
+}
+.scroll-line {
+  width: 32px; height: 1px; background: var(--border2);
+  position: relative; overflow: hidden;
+}
+.scroll-line::after {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: var(--gold);
+  animation: scroll-anim 2s ease-in-out infinite;
+}
+@keyframes scroll-anim { 0% { left: -100%; } 100% { left: 100%; } }
+
+/* ═══════════════════════════════════════════
+   SECTION SHARED
+═══════════════════════════════════════════ */
+.section { padding: clamp(4rem, 8vw, 7rem) var(--pad); }
+.wrap { max-width: var(--max); margin: 0 auto; }
+.sec-label {
+  font-family: var(--font-m); font-size: .68rem; font-weight: 500;
+  color: var(--gold); letter-spacing: .14em; text-transform: uppercase;
+  display: flex; align-items: center; gap: .7rem; margin-bottom: 1.2rem;
+}
+.sec-label::before {
+  content: ''; display: block;
+  width: 24px; height: 1px; background: var(--gold);
+}
+.sec-title {
+  font-family: var(--font-h);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900; line-height: 1.05; letter-spacing: -.02em;
+  color: var(--cream); margin-bottom: 1rem;
+}
+.sec-title em { font-style: italic; color: var(--gold); }
+.sec-sub {
+  font-size: .95rem; color: var(--muted); max-width: 480px;
+  line-height: 1.75; font-weight: 300;
+}
+
+/* Divider */
+.divider {
+  max-width: var(--max); margin: 0 auto;
+  height: 1px; background: var(--border);
+}
+
+/* Reveal animations */
+.rv {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.rv.in { opacity: 1; transform: translateY(0); }
+.rv-d1 { transition-delay: .1s; }
+.rv-d2 { transition-delay: .2s; }
+.rv-d3 { transition-delay: .3s; }
+.rv-d4 { transition-delay: .4s; }
+.rv-d5 { transition-delay: .5s; }
+
+/* ═══════════════════════════════════════════
+   SKILLS TICKER
+═══════════════════════════════════════════ */
+.ticker-band {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden; padding: .9rem 0; background: var(--ink2);
+}
+.ticker-track {
+  display: inline-flex;
+  animation: ticker 30s linear infinite;
+  white-space: nowrap;
+}
+.ticker-track:hover { animation-play-state: paused; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.ti {
+  display: inline-flex; align-items: center; gap: 1rem;
+  padding: 0 2rem; font-family: var(--font-m);
+  font-size: .75rem; font-weight: 500; color: var(--muted);
+  letter-spacing: .08em; text-transform: uppercase;
+}
+.ti-dot {
+  width: 4px; height: 4px; border-radius: 50%;
+  background: var(--gold); flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════
+   ABOUT
+═══════════════════════════════════════════ */
+#about { background: var(--ink); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1.4fr;
+  gap: clamp(3rem, 6vw, 6rem); align-items: center;
+}
+.about-visual { position: relative; }
+.about-img-wrap {
+  aspect-ratio: 4/5; border-radius: var(--r-lg);
+  overflow: hidden; background: var(--surface);
+  border: 1px solid var(--border);
+}
+.about-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .6s ease;
+}
+.about-img-wrap:hover img { transform: scale(1.04); }
+/* Floating stat cards */
+.about-stat {
+  position: absolute; background: var(--ink2);
+  border: 1px solid var(--border2); border-radius: var(--r);
+  padding: .9rem 1.2rem;
+}
+.about-stat-num {
+  font-family: var(--font-h); font-size: 1.9rem;
+  font-weight: 900; color: var(--gold); line-height: 1;
+}
+.about-stat-lbl {
+  font-size: .72rem; color: var(--muted);
+  font-family: var(--font-m); letter-spacing: .06em;
+  margin-top: .2rem;
+}
+.stat-tl { top: -1.5rem; left: -1.5rem; }
+.stat-br { bottom: -1.5rem; right: -1.5rem; }
+.about-body { }
+.about-body p {
+  font-size: .98rem; color: var(--muted); line-height: 1.8;
+  font-weight: 300; margin-bottom: 1.2rem;
+}
+.about-body p strong { color: var(--cream); font-weight: 500; }
+.about-tags {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 2rem;
+}
+.tag {
+  font-family: var(--font-m); font-size: .7rem; font-weight: 500;
+  letter-spacing: .06em; padding: .35rem .9rem;
+  border-radius: 99px; border: 1px solid var(--border2);
+  color: var(--muted); transition: all .2s;
+}
+.tag:hover { border-color: var(--gold); color: var(--gold); }
+.about-links { display: flex; gap: 1rem; margin-top: 2rem; flex-wrap: wrap; }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: .5rem;
+  border: 1.5px solid var(--border2); color: var(--cream);
+  padding: .75rem 1.5rem; border-radius: 99px;
+  font-size: .85rem; font-weight: 500;
+  transition: all .22s; background: none;
+}
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+.btn-ghost {
+  display: inline-flex; align-items: center; gap: .5rem;
+  color: var(--muted); font-size: .85rem; font-weight: 500;
+  transition: color .2s; background: none; border: none; padding: .75rem 0;
+}
+.btn-ghost:hover { color: var(--cream); }
+
+/* ═══════════════════════════════════════════
+   SERVICES
+═══════════════════════════════════════════ */
+#services { background: var(--ink2); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden; margin-top: 3rem;
+}
+.svc-card {
+  background: var(--ink2); padding: 2.2rem 2rem;
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.svc-card::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 2px;
+  background: var(--gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform .35s ease;
+}
+.svc-card:hover { background: var(--surface); }
+.svc-card:hover::after { transform: scaleX(1); }
+.svc-num {
+  font-family: var(--font-m); font-size: .68rem; color: var(--gold);
+  letter-spacing: .1em; margin-bottom: 1.4rem;
+}
+.svc-icon {
+  font-size: 1.6rem; margin-bottom: 1rem;
+}
+.svc-card h3 {
+  font-family: var(--font-h); font-size: 1.15rem;
+  font-weight: 700; color: var(--cream); margin-bottom: .6rem;
+}
+.svc-card p {
+  font-size: .85rem; color: var(--muted); line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════════
+   PROJECTS
+═══════════════════════════════════════════ */
+#projects { background: var(--ink); }
+.projects-header {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem; margin-bottom: 3.5rem;
+}
+.projects-count {
+  font-family: var(--font-m); font-size: .7rem; color: var(--muted);
+  letter-spacing: .08em;
+}
+
+/* Filter tabs */
+.filter-row {
+  display: flex; gap: .4rem; flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+}
+.filter-btn {
+  font-family: var(--font-m); font-size: .7rem; font-weight: 500;
+  letter-spacing: .06em; text-transform: uppercase;
+  padding: .4rem .9rem; border-radius: 99px;
+  border: 1px solid var(--border2); color: var(--muted);
+  background: none; transition: all .2s;
+}
+.filter-btn:hover { border-color: var(--cream2); color: var(--cream); }
+.filter-btn.active {
+  background: var(--gold); border-color: var(--gold);
+  color: var(--ink); font-weight: 700;
+}
+
+/* Project grid */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Project card */
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg); overflow: hidden;
+  transition: transform .3s, border-color .3s, box-shadow .3s;
+  cursor: pointer; position: relative;
+}
+.project-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border2);
+  box-shadow: 0 20px 60px rgba(0,0,0,.4);
+}
+.project-card.hidden { display: none; }
+
+/* Card image */
+.pc-img {
+  position: relative; height: 220px; overflow: hidden;
+  background: var(--ink2);
+}
+.pc-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .5s ease;
+}
+.project-card:hover .pc-img img { transform: scale(1.06); }
+.pc-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 3rem; background: var(--ink2);
+}
+
+/* Card number badge */
+.pc-num {
+  position: absolute; top: 1rem; left: 1rem;
+  font-family: var(--font-m); font-size: .65rem; font-weight: 500;
+  color: var(--cream); background: rgba(10,10,10,.7);
+  padding: .25rem .6rem; border-radius: 5px;
+  backdrop-filter: blur(4px); letter-spacing: .06em;
+}
+.pc-status {
+  position: absolute; top: 1rem; right: 1rem;
+  font-family: var(--font-m); font-size: .6rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase;
+  padding: .25rem .65rem; border-radius: 99px;
+}
+.pc-status.live { background: rgba(74,222,128,.15); color: #4ade80; }
+.pc-status.case-study { background: rgba(245,166,35,.15); color: var(--gold); }
+
+/* Card body */
+.pc-body { padding: 1.5rem; }
+.pc-tags {
+  display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .9rem;
+}
+.pc-tag {
+  font-family: var(--font-m); font-size: .62rem; font-weight: 500;
+  letter-spacing: .05em; text-transform: uppercase;
+  padding: .18rem .55rem; border-radius: 4px;
+  background: rgba(245,166,35,.1); color: var(--gold);
+  border: 1px solid rgba(245,166,35,.2);
+}
+.pc-title {
+  font-family: var(--font-h); font-size: 1.2rem; font-weight: 700;
+  color: var(--cream); margin-bottom: .45rem; line-height: 1.2;
+}
+.pc-desc {
+  font-size: .82rem; color: var(--muted); line-height: 1.7;
+  margin-bottom: 1.2rem; font-weight: 300;
+}
+.pc-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 1rem; border-top: 1px solid var(--border);
+}
+.pc-tech {
+  display: flex; gap: .4rem; flex-wrap: wrap;
+}
+.pc-tech span {
+  font-family: var(--font-m); font-size: .6rem; color: var(--muted);
+  background: rgba(240,235,227,.04);
+  padding: .15rem .5rem; border-radius: 4px;
+  border: 1px solid var(--border);
+}
+.pc-link {
+  display: flex; align-items: center; gap: .3rem;
+  font-size: .75rem; font-weight: 600; color: var(--gold);
+  transition: gap .2s; flex-shrink: 0;
+}
+.pc-link:hover { gap: .5rem; }
+
+/* Empty slot card */
+.project-card.empty {
+  border-style: dashed; cursor: default;
+  opacity: .4; transition: opacity .3s;
+}
+.project-card.empty:hover {
+  opacity: .6; transform: none; box-shadow: none;
+}
+.empty-inner {
+  height: 100%; min-height: 320px;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 2rem; text-align: center; gap: .8rem;
+}
+.empty-icon { font-size: 2rem; opacity: .5; }
+.empty-label {
+  font-family: var(--font-m); font-size: .72rem; color: var(--muted);
+  letter-spacing: .1em; text-transform: uppercase;
+}
+.empty-hint { font-size: .78rem; color: var(--muted); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════
+   STATS BAR
+═══════════════════════════════════════════ */
+.stats-band {
+  background: var(--gold); padding: 3rem var(--pad);
+}
+.stats-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-h); font-size: clamp(2.2rem, 4vw, 3.5rem);
+  font-weight: 900; color: var(--ink); line-height: 1;
+}
+.stat-lbl {
+  font-family: var(--font-m); font-size: .72rem; font-weight: 500;
+  color: rgba(10,10,10,.6); letter-spacing: .08em;
+  text-transform: uppercase; margin-top: .35rem;
+}
+
+/* ═══════════════════════════════════════════
+   PROCESS
+═══════════════════════════════════════════ */
+#process { background: var(--ink2); }
+.process-steps {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: var(--r-lg);
+  overflow: hidden; margin-top: 3rem;
+}
+.ps {
+  background: var(--ink2); padding: 2.2rem 1.8rem;
+  position: relative; overflow: hidden;
+  transition: background .3s;
+}
+.ps:hover { background: var(--surface); }
+.ps-num {
+  font-family: var(--font-h); font-size: 4rem; font-weight: 900;
+  color: rgba(240,235,227,.04); position: absolute;
+  top: .5rem; right: 1rem; line-height: 1; user-select: none;
+  transition: color .3s;
+}
+.ps:hover .ps-num { color: rgba(245,166,35,.08); }
+.ps-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+.ps h3 {
+  font-family: var(--font-h); font-size: 1.05rem;
+  font-weight: 700; color: var(--cream); margin-bottom: .5rem;
+}
+.ps p { font-size: .83rem; color: var(--muted); line-height: 1.7; }
+
+/* ═══════════════════════════════════════════
+   CONTACT
+═══════════════════════════════════════════ */
+#contact { background: var(--ink); }
+.contact-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 6vw, 6rem); align-items: start;
+}
+.contact-left h2 {
+  font-family: var(--font-h);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900; line-height: 1.05;
+  letter-spacing: -.03em; color: var(--cream);
+  margin-bottom: 1.5rem;
+}
+.contact-left h2 em { color: var(--gold); font-style: italic; }
+.contact-left p { font-size: .95rem; color: var(--muted); line-height: 1.8; font-weight: 300; }
+.contact-info { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1rem; }
+.ci {
+  display: flex; align-items: center; gap: .9rem;
+  font-size: .9rem; color: var(--muted);
+  transition: color .2s;
+}
+.ci:hover { color: var(--cream); }
+.ci-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; flex-shrink: 0;
+  transition: border-color .2s, background .2s;
+}
+.ci:hover .ci-icon { background: var(--gold-glow); border-color: rgba(245,166,35,.3); }
+
+/* Contact form */
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.fg { display: flex; flex-direction: column; gap: .4rem; }
+.fg label {
+  font-family: var(--font-m); font-size: .65rem; font-weight: 500;
+  color: var(--muted); letter-spacing: .1em; text-transform: uppercase;
+}
+.fg input, .fg textarea, .fg select {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: var(--r); color: var(--cream); font-family: var(--font-b);
+  font-size: .88rem; padding: .85rem 1rem;
+  outline: none; transition: border-color .2s;
+  width: 100%;
+}
+.fg input:focus, .fg textarea:focus, .fg select:focus {
+  border-color: var(--gold);
+}
+.fg input::placeholder, .fg textarea::placeholder { color: var(--muted); }
+.fg textarea { resize: vertical; min-height: 130px; }
+.fg select { appearance: none; cursor: pointer; }
+.fg select option { background: var(--ink2); }
+.cf-submit {
+  background: var(--gold); color: var(--ink);
+  padding: 1rem 2rem; border-radius: 99px;
+  font-size: .9rem; font-weight: 700; border: none;
+  display: flex; align-items: center; justify-content: center; gap: .5rem;
+  transition: all .22s; width: 100%;
+}
+.cf-submit:hover { background: var(--gold2); transform: translateY(-2px); box-shadow: 0 8px 28px var(--gold-glow); }
+.form-ok {
+  display: none; text-align: center; padding: 2rem;
+  background: var(--surface); border-radius: var(--r-lg);
+  border: 1px solid rgba(74,222,128,.2);
+}
+.form-ok-icon { font-size: 2.5rem; margin-bottom: .8rem; }
+.form-ok h3 { font-family: var(--font-h); font-size: 1.3rem; color: var(--cream); margin-bottom: .4rem; }
+.form-ok p { font-size: .85rem; color: var(--muted); }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════ */
+footer {
+  background: var(--ink2);
+  border-top: 1px solid var(--border);
+  padding: 2.5rem var(--pad);
+}
+.footer-inner {
+  max-width: var(--max); margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+.footer-logo { font-family: var(--font-h); font-size: 1rem; font-weight: 900; }
+.footer-logo em { color: var(--gold); font-style: normal; }
+.footer-copy {
+  font-family: var(--font-m); font-size: .68rem; color: var(--muted);
+  letter-spacing: .05em;
+}
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a {
+  font-size: .8rem; color: var(--muted); transition: color .2s;
+}
+.footer-links a:hover { color: var(--gold); }
+
+/* ═══════════════════════════════════════════
+   MODAL (project lightbox)
+═══════════════════════════════════════════ */
+.modal-backdrop {
+  display: none; position: fixed; inset: 0; z-index: 800;
+  background: rgba(5,5,5,.92); backdrop-filter: blur(8px);
+  align-items: center; justify-content: center; padding: var(--pad);
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: var(--ink2); border: 1px solid var(--border2);
+  border-radius: var(--r-lg); max-width: 680px; width: 100%;
+  max-height: 90vh; overflow-y: auto; position: relative;
+}
+.modal-close {
+  position: absolute; top: 1.2rem; right: 1.2rem;
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--border2);
+  color: var(--muted); font-size: .9rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s; z-index: 10;
+}
+.modal-close:hover { background: var(--border2); color: var(--cream); }
+.modal-img { height: 280px; overflow: hidden; border-radius: var(--r-lg) var(--r-lg) 0 0; }
+.modal-img img { width: 100%; height: 100%; object-fit: cover; }
+.modal-img-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; background: var(--surface);
+}
+.modal-body { padding: 2rem; }
+.modal-tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+.modal-title {
+  font-family: var(--font-h); font-size: 1.8rem; font-weight: 900;
+  color: var(--cream); margin-bottom: .8rem; line-height: 1.1;
+}
+.modal-desc { font-size: .9rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; }
+.modal-highlights { margin-bottom: 1.5rem; }
+.modal-highlights h4 {
+  font-family: var(--font-m); font-size: .68rem; color: var(--gold);
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: .8rem;
+}
+.modal-highlights ul {
+  list-style: none; display: flex; flex-direction: column; gap: .5rem;
+}
+.modal-highlights li {
+  display: flex; align-items: flex-start; gap: .6rem;
+  font-size: .85rem; color: var(--muted); line-height: 1.6;
+}
+.modal-highlights li::before {
+  content: '→'; color: var(--gold); flex-shrink: 0; margin-top: .05rem;
+}
+.modal-actions { display: flex; gap: .75rem; flex-wrap: wrap; }
+.modal-btn-primary {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: var(--gold); color: var(--ink);
+  padding: .7rem 1.5rem; border-radius: 99px;
+  font-size: .82rem; font-weight: 700; transition: all .2s;
+}
+.modal-btn-primary:hover { background: var(--gold2); }
+.modal-btn-ghost {
+  display: inline-flex; align-items: center; gap: .4rem;
+  border: 1.5px solid var(--border2); color: var(--muted);
+  padding: .7rem 1.5rem; border-radius: 99px;
+  font-size: .82rem; font-weight: 500;
+  transition: all .2s;
+}
+.modal-btn-ghost:hover { border-color: var(--cream); color: var(--cream); }
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════ */
+@media (max-width: 860px) {
+  .about-grid { grid-template-columns: 1fr; }
+  .about-visual { max-width: 340px; margin: 0 auto; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .cf-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-hb { display: flex; }
+  .hero-name { font-size: clamp(3rem, 13vw, 5rem); }
+  .hero-bottom { flex-direction: column; align-items: flex-start; }
+  .hero-actions { align-items: flex-start; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .footer-inner { flex-direction: column; text-align: center; }
+}
+@media (max-width: 400px) {
+  .stats-inner { grid-template-columns: 1fr 1fr; }
+}
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     NAV
+══════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-logo">TA<em>.</em></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Work</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire me →</a>
+  <button class="nav-hb" id="navHb" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile drawer -->
+<div class="nav-drawer" id="navDrawer">
+  <button class="nav-drawer-close" id="navClose">✕</button>
+  <a href="#about" onclick="closeDrawer()">About</a>
+  <a href="#services" onclick="closeDrawer()">Services</a>
+  <a href="#projects" onclick="closeDrawer()">Work</a>
+  <a href="#contact" onclick="closeDrawer()">Contact</a>
+</div>
+
+<!-- ══════════════════════════════════════
+     HERO
+══════════════════════════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-tag">Front-End Developer</div>
+
+  <!--
+  ══════════════════════════════════════════
+  YOUR PHOTO — how to add it:
+  Replace the src="" below with the path to your photo.
+  e.g. src="photo.jpg"  (if the file is in the same folder)
+  e.g. src="images/teslim.jpg"  (if you put it in a subfolder)
+  Once you add a real src, the placeholder text disappears.
+  ══════════════════════════════════════════
+  -->
+  <div class="hero-photo-wrap">
+    <div class="hero-photo-ring"></div>
+    <div class="hero-photo" id="heroPhoto">
+      <div class="hero-photo-placeholder" id="photoPlaceholder">
+        <span>🧑‍💻</span>
+        <p>Add your<br>photo here</p>
+      </div>
+      <img
+        src="image.jpg"
+        alt="Teslim Adedoyin — Front-End Developer"
+        id="heroImg"
+        style="display:none"
+        onload="this.style.display='block'; document.getElementById('photoPlaceholder').style.display='none';"
+        onerror="this.style.display='none'; document.getElementById('photoPlaceholder').style.display='flex';"
+      >
+    </div>
+  </div>
+
+  <div class="hero-avail">
+    <div class="avail-dot"></div>
+    Available for new projects
+  </div>
+
+  <h1 class="hero-name">
+    <span class="line">Teslim</span>
+    <span class="line line-accent">Adedoyin<span class="gold-dot">.</span></span>
+  </h1>
+  <p class="hero-role">Front-End & Web Developer <span>·</span> Nigeria</p>
+
+  <div class="hero-bottom">
+    <p class="hero-bio">
+      Building <strong>clean, responsive, pixel-perfect</strong> websites and landing pages
+      that don't just look great — they <strong>load fast, rank well, and convert.</strong>
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View my work ↓</a>
+      <div class="hero-scroll">
+        <div class="scroll-line"></div>
+        Scroll to explore
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     SKILLS TICKER
+══════════════════════════════════════ -->
+<div class="ticker-band" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <!-- JS renders ticker items -->
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     ABOUT
+══════════════════════════════════════ -->
+<section id="about" class="section">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-visual rv">
+        <div class="about-img-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1607705703571-c5a8695f18f6?w=700&q=80&fm=webp"
+            alt="Developer at work"
+            loading="lazy"
+          >
+        </div>
+        <div class="about-stat stat-tl rv rv-d1">
+          <div class="about-stat-num">6+</div>
+          <div class="about-stat-lbl">Projects built</div>
+        </div>
+        <div class="about-stat stat-br rv rv-d2">
+          <div class="about-stat-num">100</div>
+          <div class="about-stat-lbl">Lighthouse score</div>
+        </div>
+      </div>
+      <div class="about-body rv rv-d1">
+        <div class="sec-label">About me</div>
+        <h2 class="sec-title">Results-driven.<br><em>Detail-obsessed.</em></h2>
+        <p>I'm a <strong>Front-End & Web Developer</strong> who specializes in building clean, responsive, pixel-perfect, and high-converting websites and landing pages.</p>
+        <p>I help businesses turn designs and ideas into <strong>fast, modern, production-ready digital experiences</strong> that not only look great — but load fast, rank well, and convert.</p>
+        <p>I work with both <strong>new builds and existing websites</strong> — from Figma-to-code implementations to front-end refinements, performance optimization, and ongoing website updates.</p>
+        <div class="about-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Responsive Design</span>
+          <span class="tag">Figma to Code</span>
+          <span class="tag">Performance Optimization</span>
+          <span class="tag">UX & UI</span>
+          <span class="tag">Landing Pages</span>
+          <span class="tag">Website Redesign</span>
+          <span class="tag">Custom Web Design</span>
+        </div>
+        <div class="about-links">
+          <a href="mailto:kultureworkspace7@gmail.com" class="btn-outline">✉ Email me</a>
+          <a href="https://github.com/Teslimthedev" target="_blank" rel="noopener" class="btn-ghost">
+            ↗ GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     SERVICES
+══════════════════════════════════════ -->
+<section id="services" class="section">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-label">What I do</div>
+      <h2 class="sec-title">Services that<br><em>move the needle.</em></h2>
+    </div>
+    <div class="services-grid rv rv-d1">
+      <div class="svc-card">
+        <div class="svc-num">01</div>
+        <div class="svc-icon">🎨</div>
+        <h3>Custom Web Design</h3>
+        <p>Pixel-perfect, brand-aligned websites built from scratch or from your Figma designs. Every detail considered.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">02</div>
+        <div class="svc-icon">📱</div>
+        <h3>Responsive Development</h3>
+        <p>Flawless across all screen sizes — mobile, tablet, desktop. No layout breaks, no compromises.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">03</div>
+        <div class="svc-icon">🚀</div>
+        <h3>Landing Pages</h3>
+        <p>High-converting landing pages engineered for speed and action — built to capture leads and drive sales.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">04</div>
+        <div class="svc-icon">⚡</div>
+        <h3>Performance Optimization</h3>
+        <p>Full audits, refactors, and rebuilds to hit 90+ Lighthouse scores. Faster load times, better rankings.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">05</div>
+        <div class="svc-icon">🔁</div>
+        <h3>Website Redesign</h3>
+        <p>Transform outdated or underperforming sites into polished, modern, conversion-ready experiences.</p>
+      </div>
+      <div class="svc-card">
+        <div class="svc-num">06</div>
+        <div class="svc-icon">🛠</div>
+        <h3>Ongoing Updates</h3>
+        <p>Regular front-end maintenance, feature additions, and content updates to keep your site sharp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     STATS BAR
+══════════════════════════════════════ -->
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item rv">
+      <div class="stat-num">6+</div>
+      <div class="stat-lbl">Projects delivered</div>
+    </div>
+    <div class="stat-item rv rv-d1">
+      <div class="stat-num">96</div>
+      <div class="stat-lbl">Avg Lighthouse score</div>
+    </div>
+    <div class="stat-item rv rv-d2">
+      <div class="stat-num">100%</div>
+      <div class="stat-lbl">Responsive across devices</div>
+    </div>
+    <div class="stat-item rv rv-d3">
+      <div class="stat-num">∞</div>
+      <div class="stat-lbl">Attention to detail</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     PROJECTS
+══════════════════════════════════════ -->
+<section id="projects" class="section">
+  <div class="wrap">
+    <div class="projects-header rv">
+      <div>
+        <div class="sec-label">Selected work</div>
+        <h2 class="sec-title">Built with<br><em>intent.</em></h2>
+      </div>
+      <span class="projects-count" id="projectsCount"></span>
+    </div>
+
+    <!-- Filter buttons — auto-generated from project tags -->
+    <div class="filter-row rv rv-d1" id="filterRow"></div>
+
+    <!-- Grid — rendered by JS -->
+    <div class="projects-grid" id="projectsGrid"></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ══════════════════════════════════════
+     PROCESS
+══════════════════════════════════════ -->
+<section id="process" class="section">
+  <div class="wrap">
+    <div class="rv">
+      <div class="sec-label">How I work</div>
+      <h2 class="sec-title">Simple process.<br><em>Great results.</em></h2>
+    </div>
+    <div class="process-steps rv rv-d1">
+      <div class="ps">
+        <div class="ps-num">01</div>
+        <div class="ps-icon">💬</div>
+        <h3>Discovery</h3>
+        <p>We talk about your goals, target audience, and what success looks like for your project.</p>
+      </div>
+      <div class="ps">
+        <div class="ps-num">02</div>
+        <div class="ps-icon">🎯</div>
+        <h3>Strategy</h3>
+        <p>I map out the structure, UX flow, and tech stack best suited to your goals and timeline.</p>
+      </div>
+      <div class="ps">
+        <div class="ps-num">03</div>
+        <div class="ps-icon">⌨️</div>
+        <h3>Build</h3>
+        <p>Clean, semantic, performant code. Pixel-perfect implementation with mobile-first thinking.</p>
+      </div>
+      <div class="ps">
+        <div class="ps-num">04</div>
+        <div class="ps-icon">🚢</div>
+        <h3>Launch & Support</h3>
+        <p>Tested across browsers and devices, optimized, deployed — and I'm still here after launch.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CONTACT
+══════════════════════════════════════ -->
+<section id="contact" class="section">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-left rv">
+        <div class="sec-label">Get in touch</div>
+        <h2>Let's build<br>something<br><em>great.</em></h2>
+        <p>Have a project in mind? Whether it's a new build, a redesign, or a performance audit — I'd love to hear about it.</p>
+        <div class="contact-info">
+          <a href="mailto:kultureworkspace7@gmail.com" class="ci">
+            <div class="ci-icon">✉</div>
+            kultureworkspace7@gmail.com
+          </a>
+          <a href="https://github.com/Teslimthedev" target="_blank" rel="noopener" class="ci">
+            <div class="ci-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+            </div>
+            github.com/Teslimthedev
+          </a>
+        </div>
+      </div>
+      <div class="rv rv-d2">
+        <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="cf-row">
+            <div class="fg">
+              <label for="cf-name">Name</label>
+              <input type="text" id="cf-name" placeholder="Your name" required>
+            </div>
+            <div class="fg">
+              <label for="cf-email">Email</label>
+              <input type="email" id="cf-email" placeholder="your@email.com" required>
+            </div>
+          </div>
+          <div class="fg">
+            <label for="cf-service">Service needed</label>
+            <select id="cf-service">
+              <option value="" disabled selected>Select a service…</option>
+              <option>Custom Web Design</option>
+              <option>Landing Page</option>
+              <option>Responsive Development</option>
+              <option>Performance Optimization</option>
+              <option>Website Redesign</option>
+              <option>Ongoing Updates</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label for="cf-msg">Message</label>
+            <textarea id="cf-msg" placeholder="Tell me about your project…" required></textarea>
+          </div>
+          <button type="submit" class="cf-submit">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send message
+          </button>
+        </form>
+        <div class="form-ok" id="formOk">
+          <div class="form-ok-icon">✉️</div>
+          <h3>Opening your email app…</h3>
+          <p>Your message details have been pre-filled. Just hit send!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+══════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Teslim Adedoyin<em>.</em></div>
+    <p class="footer-copy">© 2025 · Front-End Developer · Built with care</p>
+    <div class="footer-links">
+      <a href="mailto:kultureworkspace7@gmail.com">Email</a>
+      <a href="https://github.com/Teslimthedev" target="_blank" rel="noopener">GitHub</a>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-body">
+      <div class="modal-tags" id="modalTags"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-highlights" id="modalHighlights"></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   ★ PROJECTS DATA — EDIT THIS ARRAY TO ADD OR UPDATE PROJECTS ★
+   ════════════════════════════════════════════════════════════════
+
+   HOW TO ADD A NEW PROJECT:
+   1. Copy one of the existing project objects below
+   2. Paste it at the end of the PROJECTS array (before the closing ] )
+   3. Fill in your details
+   4. Save the file — the card appears automatically!
+
+   FIELDS:
+   - id          : unique number
+   - title       : project name
+   - category    : used for filter tabs (e.g. "Landing Page", "Web Design")
+   - tags        : array of small labels shown on the card
+   - desc        : short description shown on the card (1-2 sentences)
+   - longDesc    : full description shown in the modal popup
+   - highlights  : bullet points of what you did / achieved (shown in modal)
+   - tech        : small tech stack badges shown on card
+   - image       : URL to a screenshot or preview image (or leave "" for emoji)
+   - emoji       : fallback emoji if no image
+   - status      : "live" or "case-study"
+   - liveUrl     : link to the live project (or "#" if none)
+   - caseStudy   : link to case study file (or "" if none)
+   ════════════════════════════════════════════════════════════════ */
+
+const PROJECTS = [
+  {
+    id: 1,
+    title: "SaaS Landing Page",
+    category: "Landing Page",
+    tags: ["Landing Page", "SaaS"],
+    desc: "A high-converting SaaS product landing page with bold hero, pricing section, testimonials, and animated UI elements.",
+    longDesc: "A fully responsive, conversion-optimised SaaS landing page featuring an animated hero section, feature grid, pricing table, testimonials, and a lead capture form — all built without any frameworks.",
+    highlights: [
+      "Pixel-perfect layout from concept to code",
+      "Animated hero with CSS-only particle effects",
+      "Mobile-first responsive design across all breakpoints",
+      "Optimised for fast load and high conversion rate",
+    ],
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "",
+    emoji: "🚀",
+    status: "live",
+    liveUrl: "#",
+    caseStudy: "",
+  },
+  {
+    id: 2,
+    title: "UI Refinement — Before & After",
+    category: "UI Design",
+    tags: ["UI Design", "Redesign"],
+    desc: "A detailed before/after UI refinement project showing measurable improvements in visual hierarchy, spacing, and usability.",
+    longDesc: "A side-by-side UI refinement case study demonstrating how thoughtful visual improvements — typography, spacing, colour contrast, and layout — dramatically improve usability and brand perception.",
+    highlights: [
+      "Full visual audit of original design",
+      "Improved typography hierarchy and whitespace",
+      "Enhanced colour contrast for accessibility (WCAG AA)",
+      "Interactive before/after slider component",
+    ],
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "",
+    emoji: "✨",
+    status: "case-study",
+    liveUrl: "#",
+    caseStudy: "",
+  },
+  {
+    id: 3,
+    title: "Varro — Corporate Brochure Website",
+    category: "Web Design",
+    tags: ["Web Design", "Corporate"],
+    desc: "A multi-page corporate website for an architecture firm featuring editorial typography, scroll reveals, and a responsive project grid.",
+    longDesc: "A full multi-page corporate website for Varro Architecture — featuring an editorial design language, semantic HTML, smooth scroll animations, a team page, services, FAQ, and contact form.",
+    highlights: [
+      "5-page multi-page website (Home, About, Services, FAQ, Contact)",
+      "Editorial typography with Playfair Display",
+      "Scroll-triggered reveal animations via IntersectionObserver",
+      "Fully responsive across mobile, tablet and desktop",
+    ],
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "",
+    emoji: "🏛",
+    status: "live",
+    liveUrl: "#",
+    caseStudy: "",
+  },
+  {
+    id: 4,
+    title: "GoodFood — Analytics Dashboard",
+    category: "Dashboard",
+    tags: ["Dashboard", "UI Design"],
+    desc: "A dark-mode food delivery analytics dashboard with real-time charts, KPI cards, and a collapsible sidebar navigation.",
+    longDesc: "A fully interactive analytics dashboard for a food delivery platform — featuring a collapsible sidebar, KPI summary cards, revenue charts, order tracking, and responsive data tables.",
+    highlights: [
+      "Dark-mode UI with consistent design tokens",
+      "Animated KPI cards and revenue charts",
+      "Collapsible sidebar with active state navigation",
+      "Responsive layout adapting from desktop to mobile",
+    ],
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "",
+    emoji: "📊",
+    status: "live",
+    liveUrl: "#",
+    caseStudy: "",
+  },
+  {
+    id: 5,
+    title: "Pulse — App Landing Page",
+    category: "Landing Page",
+    tags: ["Landing Page", "App"],
+    desc: "A dark, electric app landing page for a personal finance app — with animated phone mockup, floating UI cards, and a waitlist form.",
+    longDesc: "A bold, high-energy app landing page for Pulse — a personal finance app. Features include a CSS particle field, animated phone mockup with floating metric cards, pricing section, FAQ accordion, and a live waitlist lead-capture form.",
+    highlights: [
+      "Animated phone mockup with 4 floating data cards",
+      "CSS-only particle field background (30 particles)",
+      "Working waitlist form with success animation",
+      "Scroll-reveal animations via IntersectionObserver",
+    ],
+    tech: ["HTML", "CSS", "JavaScript"],
+    image: "",
+    emoji: "💸",
+    status: "live",
+    liveUrl: "#",
+    caseStudy: "",
+  },
+  {
+    id: 6,
+    title: "Performance Optimization Case Study",
+    category: "Performance",
+    tags: ["Performance", "Case Study"],
+    desc: "A full audit, refactor, and rebuild of a bloated travel site — taking Lighthouse from 38 to 96, cutting page weight by 74%.",
+    longDesc: "A comprehensive performance optimization project: full audit of a travel agency website, removal of 680kb of unused CSS, 890kb of unused JS, image optimisation with WebP + srcset, semantic HTML rebuild, and accessibility improvements to hit a perfect 100 score.",
+    highlights: [
+      "Lighthouse Performance: 38 → 96",
+      "Total page weight reduced by 74% (4.2MB → 1.1MB)",
+      "Total Blocking Time: 860ms → 0ms",
+      "Accessibility & SEO scores: both 64/76 → 100",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "Lighthouse"],
+    image: "",
+    emoji: "⚡",
+    status: "case-study",
+    liveUrl: "#",
+    caseStudy: "case-study.html",
+  },
+
+  /* ────────────────────────────────────────
+     ADD YOUR NEXT PROJECT HERE ↓
+     Copy the block above, paste below,
+     change the id to 7, fill in your details.
+  ──────────────────────────────────────── */
+];
+
+/* ─── Empty placeholder slots (shown after real projects) ─── */
+const EMPTY_SLOTS = 2; // How many "Coming soon" cards to show after your projects
+
+
+/* ════════════════════════════════════════════════════════
+   RENDER ENGINE — no need to edit below this line
+════════════════════════════════════════════════════════ */
+
+/* ── Skills ticker ── */
+const SKILLS = [
+  "HTML5","CSS3","JavaScript","Responsive Design","Figma to Code",
+  "Performance Optimization","Landing Pages","UX & UI","Custom Web Design",
+  "Website Redesign","Front-End Development","Web Development",
+];
+const track = document.getElementById('tickerTrack');
+const allSkills = [...SKILLS, ...SKILLS]; // duplicate for infinite loop
+allSkills.forEach(s => {
+  track.innerHTML += `<span class="ti">${s}<span class="ti-dot"></span></span>`;
+});
+
+/* ── Build filter tags ── */
+const allCategories = ['All', ...new Set(PROJECTS.map(p => p.category))];
+const filterRow = document.getElementById('filterRow');
+let activeFilter = 'All';
+
+allCategories.forEach(cat => {
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn' + (cat === 'All' ? ' active' : '');
+  btn.textContent = cat;
+  btn.onclick = () => {
+    activeFilter = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderProjects();
+  };
+  filterRow.appendChild(btn);
+});
+
+/* ── Render project cards ── */
+function renderProjects() {
+  const grid = document.getElementById('projectsGrid');
+  const countEl = document.getElementById('projectsCount');
+  grid.innerHTML = '';
+
+  const filtered = activeFilter === 'All'
+    ? PROJECTS
+    : PROJECTS.filter(p => p.category === activeFilter);
+
+  countEl.textContent = `${filtered.length} project${filtered.length !== 1 ? 's' : ''}`;
+
+  filtered.forEach((p, i) => {
+    const card = document.createElement('div');
+    card.className = 'project-card rv';
+    card.style.transitionDelay = `${i * 0.08}s`;
+    card.onclick = () => openModal(p);
+
+    const imgHtml = p.image
+      ? `<img src="${p.image}" alt="${p.title}" loading="lazy">`
+      : `<div class="pc-img-placeholder">${p.emoji}</div>`;
+
+    const tagsHtml = p.tags.map(t => `<span class="pc-tag">${t}</span>`).join('');
+    const techHtml = p.tech.map(t => `<span>${t}</span>`).join('');
+
+    card.innerHTML = `
+      <div class="pc-img">
+        ${imgHtml}
+        <span class="pc-num">${String(p.id).padStart(2,'0')}</span>
+        <span class="pc-status ${p.status}">${p.status === 'live' ? '● Live' : '◎ Case Study'}</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-tags">${tagsHtml}</div>
+        <h3 class="pc-title">${p.title}</h3>
+        <p class="pc-desc">${p.desc}</p>
+        <div class="pc-footer">
+          <div class="pc-tech">${techHtml}</div>
+          <span class="pc-link">View details →</span>
+        </div>
+      </div>`;
+
+    grid.appendChild(card);
+  });
+
+  /* Empty slots — only show on "All" filter */
+  if (activeFilter === 'All') {
+    for (let i = 0; i < EMPTY_SLOTS; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'project-card empty rv';
+      slot.style.transitionDelay = `${(filtered.length + i) * 0.08}s`;
+      slot.innerHTML = `
+        <div class="empty-inner">
+          <div class="empty-icon">＋</div>
+          <div class="empty-label">Coming soon</div>
+          <p class="empty-hint">New project in progress.<br>Check back soon.</p>
+        </div>`;
+      grid.appendChild(slot);
+    }
+  }
+
+  /* Trigger reveal for newly added cards */
+  setTimeout(() => {
+    grid.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+  }, 50);
+}
+
+/* ── Modal ── */
+function openModal(p) {
+  const imgHtml = p.image
+    ? `<img src="${p.image}" alt="${p.title}" loading="lazy">`
+    : `<div class="modal-img-placeholder">${p.emoji}</div>`;
+
+  document.getElementById('modalImg').innerHTML = imgHtml;
+  document.getElementById('modalTitle').textContent = p.title;
+  document.getElementById('modalDesc').textContent = p.longDesc;
+  document.getElementById('modalTags').innerHTML = p.tags.map(t => `<span class="pc-tag">${t}</span>`).join('');
+
+  const hi = document.getElementById('modalHighlights');
+  hi.innerHTML = `<h4>Key highlights</h4><ul>${p.highlights.map(h => `<li>${h}</li>`).join('')}</ul>`;
+
+  const actions = document.getElementById('modalActions');
+  actions.innerHTML = '';
+  if (p.liveUrl && p.liveUrl !== '#') {
+    actions.innerHTML += `<a href="${p.liveUrl}" target="_blank" class="modal-btn-primary">View live ↗</a>`;
+  }
+  if (p.caseStudy) {
+    actions.innerHTML += `<a href="${p.caseStudy}" target="_blank" class="modal-btn-ghost">Case study →</a>`;
+  }
+  if (!actions.innerHTML) {
+    actions.innerHTML = `<span class="modal-btn-ghost" style="opacity:.5;cursor:default">Coming soon</span>`;
+  }
+
+  document.getElementById('modalBackdrop').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal(e) {
+  if (e.target === document.getElementById('modalBackdrop')) closeModalDirect();
+}
+function closeModalDirect() {
+  document.getElementById('modalBackdrop').classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModalDirect(); });
+
+/* ── Nav scroll state ── */
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+}, { passive: true });
+
+/* ── Mobile nav ── */
+document.getElementById('navHb').onclick = () => document.getElementById('navDrawer').classList.add('open');
+document.getElementById('navClose').onclick = () => closeDrawer();
+function closeDrawer() { document.getElementById('navDrawer').classList.remove('open'); }
+
+/* ── Scroll reveal ── */
+const rvObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvObs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.rv').forEach(el => rvObs.observe(el));
+
+/* ── Contact form — opens default email app with pre-filled details ── */
+function handleSubmit(e) {
+  e.preventDefault();
+
+  const name    = document.getElementById('cf-name').value.trim();
+  const email   = document.getElementById('cf-email').value.trim();
+  const service = document.getElementById('cf-service').value || 'Not specified';
+  const message = document.getElementById('cf-msg').value.trim();
+
+  const subject = encodeURIComponent(`Project Enquiry from ${name} — ${service}`);
+  const body = encodeURIComponent(
+`Hi Teslim,
+
+My name is ${name} and I'm reaching out via your portfolio.
+
+Service needed: ${service}
+
+${message}
+
+---
+My email: ${email}`
+  );
+
+  const mailtoLink = `mailto:kultureworkspace7@gmail.com?subject=${subject}&body=${body}`;
+
+  /* Show success state */
+  document.getElementById('contactForm').style.display = 'none';
+  const ok = document.getElementById('formOk');
+  ok.style.display = 'block';
+
+  /* Open email client */
+  window.location.href = mailtoLink;
+}
+
+/* ── Initial render ── */
+renderProjects();
+</script>
+</body>
+</html>
